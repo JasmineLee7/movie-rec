@@ -19,12 +19,13 @@ build any model.
 
 ## Results
 1. **Accounting for user and movie effects helps the low-rank model make better predictions.** On the validation set, filling missing ratings with movie averages produced a best RMSE of 0.9934, while applying SVD to deviations from the baseline reduced it to 0.9492; after refitting on all training ratings, the latter model achieved a test RMSE of 0.925.
-![Test error against k](figures/rmse_vs_k.png)
+![Test error against k](figures/validation_rmse_vs_k.png)
 
 2. **The model picked up on preferences without being given movie genres.** Although the model shared 6 of its top 10 recommendations with the baseline, it picked up on the example user’s preferences from just 10 ratings, increasing Return of the Jedi’s predicted score by 0.34 stars and decreasing The English Patient’s by 0.36 stars.
 
 ## Limitations
 - A lower rating prediction error does not guarantee that someone will enjoy every recommended movie.
+- With only 10 example ratings, 6 of the model’s top 10 recommendations still matched the baseline’s list, suggesting that personalization was limited.
 
 ## How to run it
 Open any notebook in `notebooks/`, click "Open in Colab", then
